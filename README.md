@@ -1,6 +1,9 @@
 # Vídeo Pronto
 
-A responsive, buildless static page for downloading a combined audio/video file from a direct media URL. The browser fetches the supplied URL and saves the original file; there are no quality or audio-only controls.
+A responsive, buildless static page with two browser-side flows:
+
+- Download a combined audio/video file from a direct media URL.
+- Create a vertical remix from a video file selected on the user's computer, with a trim range and text overlay. Export is recorded locally in the browser as WebM.
 
 ## Run locally
 
@@ -12,5 +15,4 @@ Publish the repository root with GitHub Pages. The site has no build step and no
 
 ## Browser behavior
 
-Cross-origin downloads require the media host to allow CORS. YouTube watch links are opened on YouTube itself.
-
+Direct media downloads require the file host to allow cross-origin requests. YouTube watch links open on YouTube itself. The remix editor uses the local file selected in the browser and does not upload it to a server.
