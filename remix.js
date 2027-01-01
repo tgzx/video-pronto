@@ -48,7 +48,7 @@
       ctx.textAlign = 'center';
       ctx.fillText('SEU REMIX', width / 2, height / 2);
     }
-    drawFrame = requestAnimationFrame(draw);
+
   }
 
   function paintCaption() {
@@ -83,6 +83,8 @@
     });
   }
 
+  function animate() { draw(); drawFrame = requestAnimationFrame(animate); }
+
   fileInput.addEventListener('change', () => {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
@@ -107,6 +109,9 @@
     endField.max = Math.max(0, duration).toFixed(1);
     startField.value = '0';
     endField.value = Math.min(60, duration).toFixed(1);
+    startField.disabled = false;
+    endField.disabled = false;
+    if (!drawFrame) drawFrame = requestAnimationFrame(animate);
     draw();
     tell('Vídeo pronto para editar.', 'ok');
     playButton.disabled = false;
