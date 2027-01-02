@@ -2,8 +2,9 @@ import { useRef, type ChangeEvent } from 'react';
 import { useStore } from '../store';
 import { copyText } from '../lib/clipboard';
 import { buildCredits, buildReport, buildShareLink, type ReportContext } from '../lib/report';
+import { ROUTE_SHORT_LABELS } from '../lib/export-settings';
 
-/** Barra de ações copiáveis: EDL, créditos, link, relatório, exportar/importar JSON. */
+/** Barra de ações copiáveis: exportar vídeo, EDL, créditos, link, relatório, exportar/importar JSON. */
 export default function ExportBar() {
   const project = useStore((s) => s.project);
   const duration = useStore((s) => s.duration);
@@ -13,9 +14,18 @@ export default function ExportBar() {
   const showToast = useStore((s) => s.showToast);
   const importProjectJson = useStore((s) => s.importProjectJson);
   const exportProjectJson = useStore((s) => s.exportProjectJson);
+  const openExport = useStore((s) => s.openExport);
+  const lastExport = useStore((s) => s.lastExport);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const ctx: ReportContext = { project, duration, qualityLevels, playerError, hashOmitted };
+  const ctx: ReportContext = {
+    project,
+    duration,
+    qualityLevels,
+    playerError,
+    hashOmitted,
+    exportRoute: lastExport ? ROUTE_SHORT_LABELS[lastExport.route] : null,
+  };
 
   const copy = async (text: string, label: string): Promise<void> => {
     if (!text) {
@@ -54,6 +64,15 @@ export default function ExportBar() {
 
   return (
     <div className="flex flex-wrap items-center gap-2" data-testid="export-bar">
+      <button
+        type="button"
+        data-testid="btn-export-video"
+        onClick={openExport}
+        className="rounded-lg bg-lime px-2.5 py-1.5 text-xs font-semibold text-lime-ink hover:brightness-95"
+      >
+        Exportar vídeo
+      </button>
+      <span className="h-5 w-px bg-line" aria-hidden="true" />
       <button type="button" data-testid="btn-copy-edl" onClick={() => copy(exportProjectJson(), 'EDL')} className={btn}>
         Copiar EDL
       </button>

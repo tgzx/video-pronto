@@ -5,6 +5,7 @@ import { applyEdl, edlToHashParam, projectFromHashParam, toEdl, validateEdl } fr
 import { fetchOEmbed } from './youtube';
 import { parseHash } from './router';
 import { debounce, uid } from './lib/util';
+import { loadExportSettings, saveExportSettings, type ExportRoute, type ExportSettings } from './lib/export-settings';
 
 const LS_PROJECTS = 'vp:projects:v1';
 const LS_LAST = 'vp:last';
@@ -34,6 +35,10 @@ export interface AppState {
   toast: string | null;
   onboardingDone: boolean;
   hashOmitted: boolean;
+  exportOpen: boolean;
+  exportSettings: ExportSettings;
+  /** última exportação desta sessão (para o relatório copiável) */
+  lastExport: { route: ExportRoute; at: number } | null;
 
   init: () => void;
   loadVideo: (id: string, startAt?: number) => void;
@@ -64,6 +69,10 @@ export interface AppState {
   exportProjectJson: () => string;
   dismissOnboarding: () => void;
   showToast: (msg: string) => void;
+  openExport: () => void;
+  closeExport: () => void;
+  updateExportSettings: (patch: Partial<ExportSettings>) => void;
+  markExported: (route: ExportRoute) => void;
   setPlayerReady: (ready: boolean) => void;
   setPlayerError: (info: PlayerErrorInfo | null) => void;
   setDuration: (d: number, levels: string[]) => void;
@@ -190,6 +199,9 @@ export const useStore = create<AppState>()((set, get) => {
     toast: null,
     onboardingDone: false,
     hashOmitted: false,
+    exportOpen: false,
+    exportSettings: loadExportSettings(),
+    lastExport: null,
 
     init: () => {
       if (initialized) return;
@@ -561,6 +573,17 @@ export const useStore = create<AppState>()((set, get) => {
         if (get().toast === msg) set({ toast: null });
       }, 4000);
     },
+
+    openExport: () => set({ exportOpen: true }),
+    closeExport: () => set({ exportOpen: false }),
+
+    updateExportSettings: (patch) => {
+      const next = { ...get().exportSettings, ...patch };
+      set({ exportSettings: next });
+      saveExportSettings(next);
+    },
+
+    markExported: (route) => set({ lastExport: { route, at: Date.now() } }),
 
     setPlayerReady: (ready) => set({ playerReady: ready }),
     setPlayerError: (info) => set({ playerError: info }),

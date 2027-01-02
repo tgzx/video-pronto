@@ -12,6 +12,7 @@ import EdlPanel from '../components/EdlPanel';
 import OverlaysPanel from '../components/OverlaysPanel';
 import AudioPanel from '../components/AudioPanel';
 import ExportBar from '../components/ExportBar';
+import ExportModal from '../components/ExportModal';
 
 type Tab = 'edl' | 'overlays' | 'audio';
 
@@ -174,6 +175,7 @@ export default function EditPage() {
           </div>
         </aside>
       </div>
+      <ExportModal />
     </div>
   );
 }

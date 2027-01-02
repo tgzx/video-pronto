@@ -49,6 +49,19 @@ export function fromBase64Url(str: string): string {
   return new TextDecoder().decode(bytes);
 }
 
+/** "Meu Remix — v2!" -> "meu-remix-v2" (sem acentos, seguro para nome de arquivo). */
+export function slugify(name: string): string {
+  const s = name
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)
+    .replace(/-+$/g, '');
+  return s || 'remix';
+}
+
 export function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName;

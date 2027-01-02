@@ -11,6 +11,8 @@ export interface ReportContext {
   qualityLevels: string[];
   playerError: PlayerErrorInfo | null;
   hashOmitted: boolean;
+  /** rótulo da rota de exportação usada (quando houve exportação na sessão) */
+  exportRoute?: string | null;
 }
 
 export function buildCredits(ctx: ReportContext): string {
@@ -24,6 +26,20 @@ export function buildCredits(ctx: ReportContext): string {
   const { total } = buildTimeline(project.segments);
   lines.push(`Duração do remix: ${fmtTime(total)}`);
   lines.push('Montado no Vídeo Pronto (editor estático de remix do YouTube).');
+  return lines.join('\n');
+}
+
+/** Texto do arquivo de créditos (.txt) baixado junto com o vídeo exportado. */
+export function buildCreditsFile(ctx: ReportContext, routeLabel: string): string {
+  const lines = [
+    buildCredits(ctx),
+    '',
+    `Editado por: Vídeo Pronto — ${window.location.origin}${window.location.pathname}`,
+    `Data da exportação: ${new Date().toLocaleDateString('pt-BR')}`,
+    `Rota de exportação: ${routeLabel}`,
+    '',
+    'Aviso: a distribuição do remix está sujeita às políticas de direitos autorais do YouTube e do vídeo original (Content ID).',
+  ];
   return lines.join('\n');
 }
 
@@ -67,6 +83,7 @@ export function buildReport(ctx: ReportContext): string {
     `Resolução estimada: ${estimateResolution(qualityLevels)}`,
     `Overlays: ${project.overlays.length} | Trilhas de áudio: ${project.audio.length}`,
     project.loop ? `Loop: ${fmtTime(project.loop.a)} → ${fmtTime(project.loop.b)}` : 'Loop: desligado',
+    ...(ctx.exportRoute ? [`Rota de exportação: ${ctx.exportRoute}`] : []),
     `Avisos: ${warnings.length === 0 ? 'nenhum' : ''}`,
     ...warnings.map((w) => `- ${w}`),
     '',
