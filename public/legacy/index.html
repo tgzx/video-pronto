@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Salve arquivos de vídeo com áudio a partir de um link direto, em poucos passos.">
+  <title>Vídeo Pronto — baixar vídeo</title>
+  <style>
+
+    .remix-card{max-width:760px;margin-top:58px;background:linear-gradient(145deg,#1d1e23,#17181c);border:1px solid var(--line);border-radius:23px;padding:clamp(19px,3.5vw,32px);box-shadow:0 28px 80px #0005}.remix-head{margin-bottom:22px}.remix-head h2{font-size:clamp(25px,4vw,34px);line-height:1.05;letter-spacing:-.04em;margin:0 0 7px}.remix-head p{margin:0;color:var(--muted);font-size:14px}.remix-workspace{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1fr);gap:24px;align-items:center}.remix-stage{position:relative;max-width:230px;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#08090b;border:1px solid #ffffff1c;margin:auto}.remix-stage canvas{width:100%;height:100%;display:block;object-fit:cover}.remix-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px;text-align:center;color:#aaaab1;font-size:13px}.remix-empty-icon{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:#ffffff0d;color:var(--lime);font-size:23px}.remix-controls{display:grid;gap:15px}.choose-file{min-height:50px;border-radius:12px;border:1px solid #3a3b44;background:#222329;color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 14px;font-weight:700;cursor:pointer}.choose-file:hover{border-color:var(--lime)}.choose-file:focus-within{outline:3px solid #fff;outline-offset:3px}.remix-file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px;min-height:18px}.trim-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trim-fields label,.caption-label{display:grid;gap:6px;color:#d9d9df;font-size:12px;font-weight:650}.trim-fields input,.caption-input{height:44px;min-width:0;border-radius:10px;border:1px solid #3a3b44;background:#111216;color:var(--text);padding:0 12px;outline:0}.trim-fields input:focus,.caption-input:focus{border-color:var(--lime);box-shadow:0 0 0 3px #d6ff621c}.caption-input{width:100%}.remix-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:9px}.remix-action{min-height:46px;border-radius:11px;border:1px solid #41424a;background:transparent;color:var(--text);font-weight:700;padding:9px;cursor:pointer}.remix-action.primary{border-color:var(--lime);background:var(--lime);color:var(--lime-ink)}.remix-action:hover{filter:brightness(1.08)}.remix-action:disabled{opacity:.5;cursor:not-allowed}.remix-note{font-size:12px;color:var(--muted);margin:0}.remix-card .status{min-height:22px;padding-top:0}.remix-stage video{display:none}
+    @media(max-width:650px){.remix-card{margin-top:44px}.remix-workspace{grid-template-columns:1fr;gap:17px}.remix-stage{width:min(54vw,205px)}.remix-controls{gap:12px}.remix-head{margin-bottom:17px}}
+    :root{color-scheme:dark;--bg:#101114;--panel:#191a1f;--line:#303139;--text:#f4f2ed;--muted:#a5a5ae;--lime:#d6ff62;--lime-ink:#13160a;--red:#ff8177;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#282a21 0,transparent 45%),var(--bg);color:var(--text);min-height:100vh}
+    a{color:inherit}button,input{font:inherit}.wrap{width:min(100% - 36px,1000px);margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;font-weight:750;letter-spacing:-.03em}.mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#14150c;display:grid;place-items:center;font-size:16px}.brand span:last-child{font-size:18px}.nav{display:flex;gap:24px;color:var(--muted);font-size:14px}.nav a{text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--text)}
+    main{padding:clamp(58px,10vh,108px) 0 72px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.spark{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px #d6ff6280}h1{font-size:clamp(42px,7vw,74px);line-height:.99;letter-spacing:-.07em;margin:19px 0 17px;max-width:760px;font-weight:760}h1 span{color:var(--lime)}.intro{color:#b5b5bc;font-size:clamp(17px,2vw,20px);max-width:560px;margin:0 0 39px}
+    .card{max-width:760px;background:linear-gradient(145deg,#1d1e23,#17181c);border:1px solid var(--line);border-radius:23px;padding:clamp(19px,3.5vw,32px);box-shadow:0 28px 80px #0005}.label-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.label-row label{font-size:14px;font-weight:650}.hint{font-size:12px;color:var(--muted)}.field{display:flex;gap:10px}.input-shell{position:relative;flex:1;min-width:0}.input-shell svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#85858e}.input-shell input{width:100%;height:58px;border:1px solid #3a3b44;border-radius:13px;background:#111216;color:var(--text);padding:0 46px 0 47px;outline:0;transition:border-color .15s,box-shadow .15s}.input-shell input::placeholder{color:#777781}.input-shell input:focus{border-color:var(--lime);box-shadow:0 0 0 3px #d6ff621c}.clear{display:none;position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aaa;padding:8px;cursor:pointer}.input-shell.has-value .clear{display:block}.download{height:58px;padding:0 21px;border:0;border-radius:13px;background:var(--lime);color:var(--lime-ink);font-weight:750;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .12s}.download:hover{filter:brightness(1.05);transform:translateY(-1px)}.download:focus-visible,.clear:focus-visible,.nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}.download:disabled{opacity:.65;cursor:wait;transform:none}.status{min-height:27px;padding-top:10px;color:var(--muted);font-size:13px}.status.error{color:var(--red)}.status.ok{color:var(--lime)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:62px;max-width:760px}.step{border-top:1px solid #383940;padding-top:16px}.number{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.08em}.step strong{display:block;margin:7px 0 4px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.bottom{margin-top:80px;border-top:1px solid #ffffff12;padding:22px 0 27px;color:#898991;font-size:12px;display:flex;justify-content:space-between;gap:20px}.bottom a{color:#b7b7bd;text-underline-offset:3px}
+    @media(max-width:650px){.top{height:70px}.nav{gap:14px;font-size:13px}.nav a:first-child{display:none}main{padding-top:60px}.field{flex-direction:column}.download{width:100%}.steps{grid-template-columns:1fr;gap:16px;margin-top:43px}.step{display:grid;grid-template-columns:27px 1fr;column-gap:8px;padding-top:12px}.step .number{grid-row:1 / 3}.step strong{margin:0 0 3px}.bottom{margin-top:56px;flex-direction:column;gap:6px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#inicio" aria-label="Vídeo Pronto, início"><span class="mark" aria-hidden="true">▶</span><span>vídeo pronto</span></a>
+    <nav class="nav" aria-label="Navegação principal"><a href="#como-funciona">Como funciona</a><a href="#baixar">Baixar</a><a href="#remix">Remixar</a></nav>
+  </header>
+  <main class="wrap" id="inicio">
+    <div class="eyebrow"><span class="spark" aria-hidden="true"></span> simples, direto, completo</div>
+    <h1>Seu vídeo.<br><span>Pronto pra salvar.</span></h1>
+    <p class="intro">Cole o link direto do arquivo de vídeo e baixe a versão que já vem com áudio.</p>
+    <section class="card" id="baixar" aria-labelledby="download-title">
+      <h2 id="download-title" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Baixar um vídeo</h2>
+      <form id="download-form" novalidate>
+        <div class="label-row"><label for="video-url">Link do arquivo de vídeo</label><span class="hint">MP4, WebM, MOV e outros</span></div>
+        <div class="field">
+          <div class="input-shell" id="input-shell">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10.5 13.5 13.5 10.5m-6.7 5.7 2.1-2.1m5.2-5.2 2.1-2.1m-8.4 0 1.4-1.4a4.5 4.5 0 0 1 6.4 6.4l-1.4 1.4m-3.4 3.4-1.4 1.4a4.5 4.5 0 0 1-6.4-6.4l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="video-url" name="video-url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://exemplo.com/video.mp4" aria-describedby="status" required>
+            <button class="clear" id="clear" type="button" aria-label="Limpar link">✕</button>
+          </div>
+          <button class="download" id="download" type="submit">Baixar vídeo</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="remix-card" id="remix" aria-labelledby="remix-title">
+      <div class="remix-head"><h2 id="remix-title">Monte seu remix</h2><p>Escolha um vídeo do computador, ajuste o trecho e exporte em formato vertical.</p></div>
+      <div class="remix-workspace">
+        <div class="remix-stage" id="remix-stage">
+          <canvas id="remix-canvas" width="1080" height="1920" aria-label="Prévia vertical do remix"></canvas>
+          <div class="remix-empty" id="remix-empty"><span class="remix-empty-icon" aria-hidden="true">▶</span><span>Sua prévia vertical aparece aqui</span></div>
+          <video id="remix-source" playsinline preload="metadata"></video>
+        </div>
+        <div class="remix-controls">
+          <label class="choose-file" for="remix-file">Escolher vídeo do computador</label>
+          <input id="remix-file" type="file" accept="video/*" hidden>
+          <div class="remix-file-name" id="remix-file-name">Nenhum vídeo escolhido</div>
+          <div class="trim-fields">
+            <label for="remix-start">Começo (s)<input id="remix-start" type="number" min="0" step="0.1" value="0" disabled></label>
+            <label for="remix-end">Fim (s)<input id="remix-end" type="number" min="0" step="0.1" value="0" disabled></label>
+          </div>
+          <label class="caption-label" for="remix-caption">Texto na tela<input class="caption-input" id="remix-caption" type="text" maxlength="90" placeholder="Escreva uma frase"></label>
+          <div class="remix-actions">
+            <button class="remix-action" id="remix-play" type="button" disabled>Reproduzir prévia</button>
+            <button class="remix-action primary" id="remix-export" type="button" disabled>Exportar remix</button>
+          </div>
+          <p class="remix-note">O arquivo é processado no navegador e não é enviado para um servidor.</p>
+          <div class="status" id="remix-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="como-funciona" aria-label="Como funciona">
+      <div class="step"><span class="number">01</span><strong>Cole o link</strong><p>Use o endereço direto do arquivo de vídeo.</p></div>
+      <div class="step"><span class="number">02</span><strong>Inicie o download</strong><p>Um clique e o arquivo começa a baixar.</p></div>
+      <div class="step"><span class="number">03</span><strong>Salve e pronto</strong><p>O vídeo mantém a faixa de áudio original do arquivo.</p></div>
+    </section>
+  </main>
+  <footer class="bottom wrap"><span>Vídeo Pronto</span><a href="#inicio">Voltar ao início</a></footer>
+  <script>
+    const form = document.querySelector('#download-form');
+    const input = document.querySelector('#video-url');
+    const shell = document.querySelector('#input-shell');
+    const status = document.querySelector('#status');
+    const button = document.querySelector('#download');
+    const clear = document.querySelector('#clear');
+    input.addEventListener('input', () => { shell.classList.toggle('has-value', Boolean(input.value)); status.textContent = ''; status.className = 'status'; });
+    clear.addEventListener('click', () => { input.value = ''; shell.classList.remove('has-value'); status.textContent = ''; input.focus(); });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      let url;
+      try { url = new URL(input.value.trim()); } catch { show('Cole um endereço de arquivo de vídeo válido.', 'error'); input.focus(); return; }
+      if (!['http:', 'https:'].includes(url.protocol)) { show('Use um link web que comece com https:// ou http://.', 'error'); return; }
+      if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$|(^|\.)youtube-nocookie\.com$/i.test(url.hostname)) {
+        window.open(url.href, '_blank', 'noopener,noreferrer');
+        show('Link aberto no YouTube.', 'ok');
+        return;
+      }
+      button.disabled = true; button.textContent = 'Preparando…'; show('Preparando o arquivo…', '');
+      try {
+        const response = await fetch(url.href, {mode: 'cors'});
+        if (!response.ok) throw new Error(`O servidor respondeu ${response.status}.`);
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        if (type && !type.startsWith('video/') && !type.includes('octet-stream')) throw new Error('O link não aponta para um arquivo de vídeo.');
+        const blob = await response.blob();
+        if (!blob.size) throw new Error('O arquivo veio vazio.');
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = objectUrl; a.download = filename(url, response.headers.get('content-disposition'), type); document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        show('Download iniciado.', 'ok');
+      } catch (error) { show(error.message || 'Não foi possível acessar esse arquivo. Use o link direto de um vídeo.', 'error'); }
+      finally { button.disabled = false; button.textContent = 'Baixar vídeo'; }
+    });
+    function filename(url, disposition, type) {
+      const encoded = disposition && disposition.match(/filename\*=UTF-8''([^;]+)/i);
+      const basic = disposition && disposition.match(/filename="?([^";]+)"?/i);
+      const pathName = decodeURIComponent(url.pathname.split('/').filter(Boolean).pop() || 'video');
+      let name = encoded ? decodeURIComponent(encoded[1]) : basic ? basic[1] : pathName;
+      name = name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').slice(-160);
+      if (!/\.[a-z0-9]{2,5}$/i.test(name)) name += type.includes('webm') ? '.webm' : type.includes('quicktime') ? '.mov' : '.mp4';
+      return name;
+    }
+    function show(message, kind) { status.textContent = message; status.className = `status ${kind}`; }
+  </script>
+  <script src="remix.js"></script>
+</body>
+</html>
+
