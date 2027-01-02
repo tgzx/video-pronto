@@ -9,7 +9,7 @@
  */
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import { buildTimeline } from './timeline';
-import { buildFiltergraph } from './filtergraph';
+import { buildFiltergraph, targetSize } from './filtergraph';
 import { renderOverlays } from './overlay-canvas';
 import { processUrl, downloadWithProgress, describeCobaltCode, normalizeCobaltBase } from './cobalt';
 import { registerExportRunner, type ExportResult, type ExportRunnerContext } from './export-runners';
@@ -103,13 +103,6 @@ async function probeInput(ff: FFmpeg, file: string): Promise<ProbeInfo> {
   const hasAudio = streams.some((s) => s.codec_type === 'audio');
   const fps = parseRate(video.r_frame_rate) ?? parseRate(video.avg_frame_rate) ?? 30;
   return { width: video.width, height: video.height, fps: Math.min(60, Math.max(1, Math.round(fps))), hasAudio };
-}
-
-function targetSize(probe: ProbeInfo, resolution: string): { W: number; H: number } {
-  if (resolution === 'source') return { W: probe.width, H: probe.height };
-  const h = Number(resolution);
-  const w = Math.max(2, Math.round((h * probe.width) / probe.height / 2) * 2);
-  return { W: w, H: h };
 }
 
 function execWithAbort(

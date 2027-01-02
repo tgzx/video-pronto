@@ -5,7 +5,9 @@ import { getExportRunner, type ExportResult } from '../lib/export-runners';
 import { buildCreditsFile, type ReportContext } from '../lib/report';
 import { slugify } from '../lib/util';
 import CobaltSettings from './CobaltSettings';
+import BridgeSettings from './BridgeSettings';
 import '../lib/capture'; // registra o runner da rota "capture" (efeito colateral)
+import '../lib/bridge'; // registra o runner da rota "bridge" (efeito colateral)
 import { transcodeToMp4 } from '../lib/render-wasm'; // registra o runner da rota "cobalt" (efeito colateral)
 
 type Phase = 'form' | 'running' | 'error' | 'done';
@@ -57,6 +59,7 @@ export default function ExportModal(): ReactElement | null {
   const [result, setResult] = useState<ExportResult | null>(null);
   const [name, setName] = useState('');
   const [converting, setConverting] = useState(false);
+  const [bridgeOnline, setBridgeOnline] = useState<boolean | null>(null);
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<Element | null>(null);
@@ -78,6 +81,7 @@ export default function ExportModal(): ReactElement | null {
     setErrorMsg('');
     setResult(null);
     setConverting(false);
+    setBridgeOnline(null);
     const t = window.setTimeout(() => dialogRef.current?.focus(), 0);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -139,6 +143,8 @@ export default function ExportModal(): ReactElement | null {
   }, [open, cancel, closeExport]);
 
   if (!open) return null;
+
+  const bridgeOffline = settings.route === 'bridge' && bridgeOnline === false;
 
   const creditsText = (): string => {
     const ctx: ReportContext = {
@@ -273,6 +279,7 @@ export default function ExportModal(): ReactElement | null {
             </fieldset>
 
             {settings.route === 'cobalt' && <CobaltSettings />}
+            {settings.route === 'bridge' && <BridgeSettings onOnlineChange={setBridgeOnline} />}
 
             <div className="grid grid-cols-2 gap-2">
               <label className="flex flex-col gap-1 text-xs text-muted">
@@ -332,7 +339,14 @@ export default function ExportModal(): ReactElement | null {
             )}
 
             <div className="flex justify-end gap-2">
-              <button type="button" data-testid="export-start" onClick={start} disabled={!runner} className="rounded-lg bg-lime px-3 py-1.5 text-sm font-semibold text-lime-ink disabled:cursor-not-allowed disabled:opacity-50">
+              <button
+                type="button"
+                data-testid="export-start"
+                onClick={start}
+                disabled={!runner || bridgeOffline}
+                title={bridgeOffline ? 'Ponte local offline — inicie o servidor (node server/bridge.ts) ou teste a conexão acima.' : undefined}
+                className="rounded-lg bg-lime px-3 py-1.5 text-sm font-semibold text-lime-ink disabled:cursor-not-allowed disabled:opacity-50"
+              >
                 Exportar
               </button>
             </div>

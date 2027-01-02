@@ -65,6 +65,15 @@ export interface FiltergraphResult {
   hasAudioOutput: boolean;
 }
 
+/** Dimensões de saída a partir da fonte e da resolução escolhida (fonte única wasm/ponte). */
+export function targetSize(src: { width: number; height: number }, resolution: string): { W: number; H: number } {
+  if (resolution === 'source') return { W: src.width, H: src.height };
+  const h = Number(resolution);
+  if (!Number.isFinite(h) || h <= 0) return { W: src.width, H: src.height };
+  const w = Math.max(2, Math.round((h * src.width) / src.height / 2) * 2);
+  return { W: w, H: h };
+}
+
 function atempoChain(speed: number): string {
   // atempo aceita 0.5–100 por instância; encadeia para fora dessa faixa
   let s = speed;
